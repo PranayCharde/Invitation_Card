@@ -85,7 +85,7 @@ export default function InteractiveEnvelopeOpening({ data, onOpenComplete, onSki
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 1.02 }}
               transition={{ duration: 0.6 }}
-              className="relative w-full h-full flex flex-col justify-between items-center text-center p-4 sm:p-0 select-none cursor-pointer"
+              className="relative w-full h-full flex flex-col justify-between sm:justify-end items-center text-center p-4 sm:p-0 select-none cursor-pointer"
               onClick={handleOpen}
             >
               {/* Mobile Background: Dedicated Portrait Envelope from user asset */}
@@ -104,12 +104,12 @@ export default function InteractiveEnvelopeOpening({ data, onOpenComplete, onSki
                 <div className="absolute inset-0 bg-black/15 pointer-events-none" />
               </div>
 
-              {/* Top Text Content (Matching Mockup 2 on mobile) */}
-              <div className="relative z-20 pt-8 sm:pt-12 px-4 flex flex-col items-center">
-                <span className="font-script text-3xl sm:text-4xl text-[#F3DCA5] drop-shadow-md">
+              {/* Top Text Content (Mobile only — desktop background image already includes the header text) */}
+              <div className="relative z-20 pt-8 px-4 flex sm:hidden flex-col items-center">
+                <span className="font-script text-3xl text-[#F3DCA5] drop-shadow-md">
                   P<span className="text-xl">♥</span>P
                 </span>
-                <p className="font-serif italic text-xs sm:text-sm text-[#F3DCA5]/90 tracking-wider mt-1 drop-shadow">
+                <p className="font-serif italic text-xs text-[#F3DCA5]/90 tracking-wider mt-1 drop-shadow">
                   Together with our families
                 </p>
               </div>
@@ -131,7 +131,7 @@ export default function InteractiveEnvelopeOpening({ data, onOpenComplete, onSki
                 <h2 className="font-script text-3xl sm:text-5xl text-[#FFF2D6] my-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
                   Prajwal & Pratiksha
                 </h2> */}
-                <div className="flex items-center space-x-2 my-2 text-[#D4AF65]">
+                <div className="flex sm:hidden items-center space-x-2 my-2 text-[#D4AF65]">
                   <div className="w-8 h-px bg-[#D4AF65]/70" />
                   <span className="text-sm">💍</span>
                   <div className="w-8 h-px bg-[#D4AF65]/70" />

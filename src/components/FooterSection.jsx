@@ -111,10 +111,7 @@ export default function FooterSection({ couple, date, location, social }) {
         {/* Copyright & Blessings note */}
         <div className="pt-8 border-t border-royalGold/20 text-xs text-stone-400 font-sans space-y-1">
           <p>
-            Shubh Vivah of Prajwal Deshmukh & Pratiksha Patil • Celebrated with Family & Friends
-          </p>
-          <p className="text-[11px] text-royalGold-400/60 font-serif italic">
-            "ॐ श्री गणेशाय नमः • सदा सौभाग्यवती भव"
+            Shubh Vivah of Prajwal Charde & Pratiksha Bijwe • Celebrated with Family & Friends
           </p>
         </div>
 

@@ -3,35 +3,14 @@ import { motion } from 'framer-motion';
 import { Calendar, Clock, MapPin, Sparkles, Sun, Heart, PartyPopper, Check } from 'lucide-react';
 
 export default function EventsSection({ events, onAddCalendar }) {
-  // Mobile Events data matching Mockup Screen 5
+  // Mobile Events data
   const mobileEvents = [
-    {
-      id: "haldi",
-      name: "Haldi",
-      date: "07 Feb 2027",
-      timeVenue: "10:00 AM | Home",
-      icon: "🥣"
-    },
-    {
-      id: "mehendi",
-      name: "Mehendi",
-      date: "07 Feb 2027",
-      timeVenue: "04:00 PM | Home",
-      icon: "🪷"
-    },
     {
       id: "wedding",
       name: "Wedding",
       date: "09 Feb 2027",
-      timeVenue: "11:30 AM | Nagpur",
-      icon: "🔥"
-    },
-    {
-      id: "reception",
-      name: "Reception",
-      date: "09 Feb 2027",
       timeVenue: "07:00 PM | Nagpur",
-      icon: "🥂"
+      icon: "💍"
     }
   ];
 
@@ -123,8 +102,8 @@ export default function EventsSection({ events, onAddCalendar }) {
           <div className="w-20 h-0.5 bg-royalGold mx-auto mt-4"></div>
         </div>
 
-        {/* 4 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Event Card(s) */}
+        <div className={events.length === 1 ? "max-w-2xl mx-auto" : "grid grid-cols-1 md:grid-cols-2 gap-8"}>
           {events.map((ev, idx) => (
             <motion.div
               key={ev.id}

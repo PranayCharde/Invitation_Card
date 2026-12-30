@@ -8,16 +8,16 @@ export const weddingData = {
   couple: {
     groom: {
       name: "Prajwal",
-      fullName: "Prajwal Deshmukh",
+      fullName: "Prajwal Charde",
       title: "Groom",
-      parents: "Son of Mrs. Sunita & Mr. Vilas Deshmukh",
+      parents: "Son of Mrs. Sandhya & Mr. Vikas Charde",
       bio: "An engineer with a passion for creative vision and photography, ready to step into a magical lifetime of togetherness."
     },
     bride: {
       name: "Pratiksha",
-      fullName: "Pratiksha Patil",
+      fullName: "Pratiksha Bijwe",
       title: "Bride",
-      parents: "Daughter of Mrs. Vandana & Dr. Sanjay Patil",
+      parents: "Daughter of Mrs. Aruna & Mr. Suresh Bijwe",
       bio: "An architect who designs dreams with her smile and artistic grace, eager to begin their forever love story."
     },
     monogram: "P & P",
@@ -28,10 +28,10 @@ export const weddingData = {
   },
 
   date: {
-    weddingDate: "2027-02-09T18:00:00",
+    weddingDate: "2027-02-09T19:00:00",
     displayDate: "09 February 2027",
     day: "Tuesday",
-    muhurat: "Shubh Vivah Muhurat: 06:15 PM (Godhuli Vela)",
+    muhurat: "Shubh Vivah: 07:00 PM Onwards",
     auspiciousTithi: "Magha Shukla Tritiya, Vikram Samvat 2083"
   },
 
@@ -58,57 +58,18 @@ export const weddingData = {
 
   events: [
     {
-      id: "haldi",
-      name: "Haldi & Phoolon Ki Holi",
-      subName: "The Auspicious Turmeric Ceremony",
-      date: "07 February 2027",
-      time: "10:00 AM Onwards",
-      venue: "Courtyard, Om Shiv Celebration Lawn & Hall",
-      dressCode: "Sunny Yellows, Mustard & Floral Prints",
-      description: "A joyful morning splashed with golden turmeric pastes, vibrant marigold petals, dhol beats, and blessings of prosperity.",
-      icon: "sun",
-      accentColor: "#EAB308",
-      bgGradient: "from-amber-50 to-yellow-100"
-    },
-    {
-      id: "mehendi-sangeet",
-      name: "Mehendi & Sangeet Utsav",
-      subName: "An Evening of Henna & Melodies",
-      date: "07 February 2027",
-      time: "06:30 PM Onwards",
-      venue: "The Royal Hall, Om Shiv Celebration",
-      dressCode: "Emerald Green, Royal Teal & Indo-Western Glamour",
-      description: "Intricate henna designs, soulful ghazals, vibrant choreographed Bollywood dance performances, and an open cocktail buffet.",
-      icon: "sparkles",
-      accentColor: "#0D9488",
-      bgGradient: "from-emerald-50 to-teal-100"
-    },
-    {
       id: "wedding",
       name: "Shubh Vivah (Wedding Ceremony)",
       subName: "The Sacred Vows & Saat Phere",
       date: "09 February 2027",
-      time: "04:30 PM Barat Arrival | 06:15 PM Hastamelap",
+      time: "07:00 PM Onwards",
       venue: "Main Mandap Lawn, Om Shiv Celebration",
       dressCode: "Traditional Royal Indian • Maroon, Gold & Pastel Silks",
-      description: "The grand royal procession (Baraat), traditional Varmala under fireworks, sacred Vedic chants, and seven sacred vows around the holy fire.",
+      description: "The grand royal procession, traditional Varmala, sacred Vedic chants, and seven sacred vows around the holy fire.",
       icon: "heart",
       accentColor: "#D4AF65",
       isMain: true,
       bgGradient: "from-rose-50 to-amber-100"
-    },
-    {
-      id: "reception",
-      name: "Grand Royal Reception",
-      subName: "Dinner Gala & Celebrations",
-      date: "09 February 2027",
-      time: "08:30 PM Onwards",
-      venue: "Grand Celebration Lawn, Om Shiv Celebration",
-      dressCode: "Formal Indian Royale or Black-Tie Tuxedo",
-      description: "Meet, greet and celebrate with the newly wedded couple. Featuring live acoustic sitar fusion, multi-cuisine royal banquet, and dessert extravaganza.",
-      icon: "party-popper",
-      accentColor: "#9333EA",
-      bgGradient: "from-purple-50 to-pink-100"
     }
   ],
 
@@ -198,8 +159,8 @@ export const weddingData = {
 
   faqs: [
     {
-      q: "What is the dress code for the Wedding and Reception?",
-      a: "For the Wedding Ceremony (Shubh Vivah), we encourage traditional Indian attire such as rich silk sarees, lehengas, kurtas, or sherwanis in shades of maroon, gold, or royal pastels. For the Reception, traditional royal wear or black-tie tuxedos/formal suits are welcomed."
+      q: "What is the dress code for the Wedding?",
+      a: "For the Wedding Ceremony (Shubh Vivah), we encourage traditional Indian attire such as rich silk sarees, lehengas, kurtas, or sherwanis in shades of maroon, gold, or royal pastels."
     },
     {
       q: "How do I reach the venue from Nagpur Airport / Railway Station?",
@@ -226,7 +187,7 @@ export const weddingData = {
     {
       id: "w-2",
       name: "Dr. Kulkarni & Family",
-      message: "Heartiest congratulations to the Deshmukh and Patil families! May Lord Ganesha bless Prajwal & Pratiksha with endless prosperity, happiness, and peace.",
+      message: "Heartiest congratulations to the Charde and Bijwe families! Wishing Prajwal & Pratiksha endless prosperity, happiness, and peace.",
       date: "Nov 2026",
       hearts: 22
     },

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Play } from 'lucide-react';
-import { FaWineGlassAlt } from 'react-icons/fa';
 
 export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope }) {
   // Live Countdown to 09 February 2027
@@ -179,41 +178,15 @@ export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope })
       <div id="itinerary-banner" className="relative z-30 w-full bg-[#FFFBF5] text-[#32151B] border-t-2 border-[#D4AF65] shadow-[0_-10px_30px_rgba(0,0,0,0.3)] py-4 sm:py-5 px-3 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6">
           
-          {/* Left: 4 Arch Event Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4 w-full lg:w-auto">
-            
-            {/* Haldi */}
-            <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#D4AF65]/50 text-center shadow-sm hover:shadow-md hover:border-[#D4AF65] transition group">
-              <Calendar className="w-4 sm:w-5 h-4 sm:h-5 text-[#caa34d] mx-auto mb-1 group-hover:scale-110 transition-transform" />
-              <h4 className="font-display font-bold text-xs sm:text-base text-[#4A101B]">Haldi</h4>
-              <span className="text-[10px] sm:text-[11px] text-stone-600 font-sans font-medium block mt-0.5">07 Feb 2027</span>
-            </div>
-
-            {/* Mehendi */}
-            <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#D4AF65]/50 text-center shadow-sm hover:shadow-md hover:border-[#D4AF65] transition group">
-              <div className="w-4 sm:w-5 h-4 sm:h-5 mx-auto mb-1 text-emerald-700 flex items-center justify-center font-bold text-sm sm:text-base group-hover:scale-110 transition-transform">
-                🪷
-              </div>
-              <h4 className="font-display font-bold text-xs sm:text-base text-[#4A101B]">Mehendi</h4>
-              <span className="text-[10px] sm:text-[11px] text-stone-600 font-sans font-medium block mt-0.5">07 Feb 2027</span>
-            </div>
-
-            {/* Wedding */}
-            <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-[#FFF8EF] border-2 border-[#D4AF65] text-center shadow-md hover:shadow-lg transition group">
-              <div className="w-4 sm:w-5 h-4 sm:h-5 mx-auto mb-1 text-[#caa34d] flex items-center justify-center font-bold text-sm sm:text-base group-hover:scale-110 transition-transform">
+          {/* Left: Wedding Event Card */}
+          <div className="flex justify-center lg:justify-start w-full lg:w-auto">
+            <div className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-[#FFF8EF] border-2 border-[#D4AF65] text-center shadow-md hover:shadow-lg transition group min-w-[200px]">
+              <div className="w-5 h-5 mx-auto mb-1 text-[#caa34d] flex items-center justify-center font-bold text-base group-hover:scale-110 transition-transform">
                 💍
               </div>
-              <h4 className="font-display font-bold text-xs sm:text-base text-[#4A101B]">Wedding</h4>
-              <span className="text-[10px] sm:text-[11px] text-[#caa34d] font-sans font-bold block mt-0.5">09 Feb 2027</span>
+              <h4 className="font-display font-bold text-sm sm:text-lg text-[#4A101B]">Wedding</h4>
+              <span className="text-[11px] sm:text-xs text-[#caa34d] font-sans font-bold block mt-0.5">09 Feb 2027 • 07:00 PM</span>
             </div>
-
-            {/* Reception */}
-            <div className="p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#D4AF65]/50 text-center shadow-sm hover:shadow-md hover:border-[#D4AF65] transition group">
-              <FaWineGlassAlt className="w-4 sm:w-5 h-4 sm:h-5 text-purple-700 mx-auto mb-1 group-hover:scale-110 transition-transform" />
-              <h4 className="font-display font-bold text-xs sm:text-base text-[#4A101B]">Reception</h4>
-              <span className="text-[10px] sm:text-[11px] text-stone-600 font-sans font-medium block mt-0.5">09 Feb 2027</span>
-            </div>
-
           </div>
 
           {/* Vertical Divider Line on Desktop */}
