@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, Eye, Sparkles } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 
 export default function GallerySection({ gallery }) {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -16,6 +16,17 @@ export default function GallerySection({ gallery }) {
   const filteredPhotos = activeCategory === 'all'
     ? gallery
     : gallery.filter(item => item.category === activeCategory);
+
+  useEffect(() => {
+    if (activeLightboxIndex === null) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setActiveLightboxIndex(null);
+      if (e.key === 'ArrowLeft') setActiveLightboxIndex((prev) => (prev > 0 ? prev - 1 : filteredPhotos.length - 1));
+      if (e.key === 'ArrowRight') setActiveLightboxIndex((prev) => (prev < filteredPhotos.length - 1 ? prev + 1 : 0));
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeLightboxIndex, filteredPhotos.length]);
 
   const openLightbox = (index) => {
     setActiveLightboxIndex(index);
@@ -85,20 +96,21 @@ export default function GallerySection({ gallery }) {
               <img
                 src={photo.url}
                 alt={photo.title}
-                className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 opacity-95 group-hover:opacity-100"
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95 group-hover:opacity-100"
               />
 
-              {/* Hover Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                <span className="text-[10px] uppercase tracking-widest text-royalGold font-sans font-bold">
+              {/* Overlay: visible on touch/mobile, revealed on hover on desktop */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5 sm:p-6 text-white">
+                <span className="text-[11px] uppercase tracking-widest text-royalGold font-sans font-bold">
                   {photo.subtitle}
                 </span>
                 <h4 className="font-display text-xl font-bold text-white mt-0.5">
                   {photo.title}
                 </h4>
-                <div className="mt-3 flex items-center space-x-1 text-xs text-royalGold-300">
+                <div className="mt-2 sm:mt-3 flex items-center space-x-1 text-xs text-royalGold-300">
                   <Eye className="w-4 h-4" />
-                  <span>Click to view photo</span>
+                  <span>Tap to view photo</span>
                 </div>
               </div>
             </motion.div>
@@ -120,6 +132,7 @@ export default function GallerySection({ gallery }) {
             {/* Close Button */}
             <button
               onClick={closeLightbox}
+              aria-label="Close photo viewer"
               className="absolute top-6 right-6 text-white/80 hover:text-white p-2 rounded-full bg-white/10 hover:bg-white/20 transition z-50"
             >
               <X className="w-7 h-7" />
@@ -128,6 +141,7 @@ export default function GallerySection({ gallery }) {
             {/* Left Nav */}
             <button
               onClick={handlePrev}
+              aria-label="Previous photo"
               className="absolute left-4 sm:left-8 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition z-50"
             >
               <ChevronLeft className="w-8 h-8" />
@@ -136,6 +150,7 @@ export default function GallerySection({ gallery }) {
             {/* Right Nav */}
             <button
               onClick={handleNext}
+              aria-label="Next photo"
               className="absolute right-4 sm:right-8 text-white/80 hover:text-white p-3 rounded-full bg-white/10 hover:bg-white/20 transition z-50"
             >
               <ChevronRight className="w-8 h-8" />

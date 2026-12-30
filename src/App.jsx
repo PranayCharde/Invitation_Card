@@ -12,11 +12,9 @@ import RsvpSection from './components/RsvpSection';
 import WishesSection from './components/WishesSection';
 import FooterSection from './components/FooterSection';
 import MusicController from './components/MusicController';
-import { ChevronDown, Mail, Calendar, HelpCircle } from 'lucide-react';
 
 export default function App() {
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
-  const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
   // Calendar helpers for main wedding date
   const handleSaveMainDate = () => {

@@ -17,7 +17,7 @@ export default function MusicController() {
   };
 
   return (
-    <div className="fixed top-20 sm:top-auto sm:bottom-8 right-4 sm:right-6 z-50">
+    <div className="fixed bottom-5 sm:bottom-8 right-4 sm:right-6 z-50">
       <button
         onClick={toggleMusic}
         className={`w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 border backdrop-blur-md ${

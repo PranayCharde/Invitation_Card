@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import confetti from 'canvas-confetti';
 import { indianSoundEngine } from '../audio/romanticSynth';
-import { Volume2, VolumeX, FastForward, Play, ChevronRight, ArrowRight } from 'lucide-react';
+import { Volume2, VolumeX, FastForward, Play, ArrowRight, Heart } from 'lucide-react';
 
 export default function InteractiveEnvelopeOpening({ data, onOpenComplete, onSkip }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -115,31 +115,27 @@ export default function InteractiveEnvelopeOpening({ data, onOpenComplete, onSki
               </div>
 
               {/* Interactive Wax Seal Click Target (positioned right over the wax seal in the photo) */}
-              <div
-                onClick={handleOpen}
-                className="absolute top-[42%] sm:top-[67%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 rounded-full cursor-pointer z-30 group"
+              <button
+                type="button"
+                onClick={(e) => { e.stopPropagation(); handleOpen(); }}
+                className="absolute top-[50%] sm:top-[67%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 sm:w-32 sm:h-32 rounded-full cursor-pointer z-30 group bg-transparent border-0"
                 title="Click to break seal & open invitation"
+                aria-label="Break wax seal and open invitation"
               >
                 <div className="w-full h-full rounded-full border-2 border-[#D4AF65]/0 group-hover:border-[#D4AF65]/90 group-hover:scale-105 group-hover:shadow-[0_0_35px_rgba(212,175,101,0.8)] transition-all duration-300" />
-              </div>
+              </button>
 
-              {/* Bottom Invitation Invitation & Button (Matching Mockup 2) */}
+              {/* Bottom Invitation Button */}
               <div className="relative z-20 pb-8 sm:pb-10 px-4 w-full max-w-sm flex flex-col items-center">
-                {/* <p className="text-[10px] sm:text-xs text-[#F3DCA5]/90 font-sans uppercase tracking-[0.2em] mb-1 drop-shadow">
-                  You are cordially invited to celebrate the wedding of
-                </p>
-                <h2 className="font-script text-3xl sm:text-5xl text-[#FFF2D6] my-1 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">
-                  Prajwal & Pratiksha
-                </h2> */}
                 <div className="flex sm:hidden items-center space-x-2 my-2 text-[#D4AF65]">
                   <div className="w-8 h-px bg-[#D4AF65]/70" />
-                  <span className="text-sm">💍</span>
+                  <Heart className="w-3.5 h-3.5 fill-[#D4AF65] text-[#D4AF65]" />
                   <div className="w-8 h-px bg-[#D4AF65]/70" />
                 </div>
 
                 <button
-                  onClick={handleOpen}
-                  className="mt-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#D4AF65] via-[#F3DCA5] to-[#D4AF65] hover:brightness-110 text-[#32151B] font-sans text-xs sm:text-sm uppercase tracking-[0.25em] font-extrabold shadow-[0_10px_35px_rgba(212,175,101,0.6)] transition-all duration-300 flex items-center space-x-2.5 animate-pulse"
+                  onClick={(e) => { e.stopPropagation(); handleOpen(); }}
+                  className="mt-3 px-8 sm:px-10 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-[#D4AF65] via-[#F3DCA5] to-[#D4AF65] hover:brightness-110 hover:scale-[1.03] text-[#32151B] font-sans text-xs sm:text-sm uppercase tracking-[0.22em] font-extrabold shadow-[0_10px_35px_rgba(212,175,101,0.65)] transition-all duration-300 flex items-center space-x-2.5"
                 >
                   <span>OPEN YOUR INVITATION</span>
                   <Play className="w-3.5 h-3.5 fill-[#32151B] text-[#32151B]" />

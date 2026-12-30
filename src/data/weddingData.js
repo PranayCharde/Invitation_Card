@@ -42,7 +42,6 @@ export const weddingData = {
     venueName: "Om Shiv Celebration Lawn and Hall",
     address: "Umred Road, Beside Indian Oil Petrol Pump, Telephone Nagar, Dighori, Nagpur, Maharashtra 440034",
     landmark: "Beside Indian Oil Petrol Pump, Dighori Naka",
-    googleMapsUrl: "https://share.google/ss0b4ORnFEkF18Nnx",
     googleMapsUrl: "https://maps.app.goo.gl/QBxhGZtA6CU37A2EA",
     embedMapQuery: "Om Shiv celebration Lawn and hall, Nagpur"
   },
@@ -207,7 +206,7 @@ export const weddingData = {
 
   hospitalityContact: {
     name: "Wedding Concierge & Hospitality Desk",
-    phone: "+91 98230 00000 / +91 98220 00000",
+    phone: "",
     email: "prajwal.pratiksha2027@gmail.com"
   }
 };

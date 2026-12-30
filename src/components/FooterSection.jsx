@@ -44,8 +44,8 @@ export default function FooterSection({ couple, date, location, social }) {
       <div className="max-w-5xl mx-auto text-center relative z-10 space-y-8">
         
         {/* Monogram Crest */}
-        <div className="w-16 h-16 rounded-full border border-royalGold mx-auto flex items-center justify-center bg-gradient-to-br from-[#4A101B] to-[#1E050B] shadow-lg">
-          <span className="font-script text-3xl text-royalGold gold-text-gradient">
+        <div className="w-20 h-20 rounded-full border-2 border-royalGold/80 mx-auto flex items-center justify-center bg-gradient-to-br from-[#4A101B] to-[#1E050B] shadow-lg">
+          <span className="font-script text-3xl text-royalGold gold-text-gradient pr-0.5">
             {couple.monogram}
           </span>
         </div>

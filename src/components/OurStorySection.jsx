@@ -1,33 +1,33 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Sparkles } from 'lucide-react';
+import { Heart, Coffee, Sprout, Infinity as InfinityIcon } from 'lucide-react';
 
 export default function OurStorySection({ story }) {
-  // Mobile Story milestones from User Mockup 4
+  // Mobile Story milestones
   const mobileMilestones = [
     {
       id: "met",
       title: "How We Met",
       text: "A chance meeting that changed everything.",
-      icon: "🤎"
+      icon: Coffee
     },
     {
       id: "beginning",
       title: "The Beginning",
       text: "From friendship to something more special.",
-      icon: "🌿"
+      icon: Sprout
     },
     {
       id: "journey",
       title: "The Journey",
       text: "Growing together, through every high and low.",
-      icon: "💍"
+      icon: Heart
     },
     {
       id: "forever",
       title: "Forever Starts Here",
       text: "Now, we begin a lifetime together.",
-      icon: "♾️"
+      icon: InfinityIcon
     }
   ];
 
@@ -47,12 +47,15 @@ export default function OurStorySection({ story }) {
 
         {/* Header */}
         <div className="text-center mb-10 relative z-10">
-          <h2 className="font-script text-4xl font-normal text-[#4A101B] tracking-wide">
+          <span className="text-[11px] uppercase tracking-[0.3em] text-burgundy-700 font-sans font-bold block mb-1">
+            Our Journey of Love
+          </span>
+          <h2 className="font-display text-3xl font-bold text-[#4A101B] tracking-wide">
             Our Story
           </h2>
-          <div className="flex items-center justify-center space-x-2 my-2 text-[#D4AF65]">
+          <div className="flex items-center justify-center space-x-2 my-2.5 text-[#D4AF65]">
             <div className="w-8 h-px bg-[#D4AF65]/70" />
-            <span className="text-sm">💍</span>
+            <Heart className="w-3.5 h-3.5 fill-[#D4AF65] text-[#D4AF65]" />
             <div className="w-8 h-px bg-[#D4AF65]/70" />
           </div>
         </div>
@@ -60,33 +63,36 @@ export default function OurStorySection({ story }) {
         {/* Mobile Vertical Timeline */}
         <div className="relative pl-6 space-y-8">
           {/* Vertical Golden Connecting Line */}
-          <div className="absolute left-11 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#D4AF65]/40 via-[#D4AF65] to-[#D4AF65]/40" />
+          <div className="absolute left-11 -translate-x-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-[#D4AF65]/40 via-[#D4AF65] to-[#D4AF65]/40" />
 
-          {mobileMilestones.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="flex items-start space-x-4 relative"
-            >
-              {/* Circular Gold Icon Node */}
-              <div className="w-10 h-10 rounded-full border-2 border-[#D4AF65] bg-[#3B0C15] text-[#F3DCA5] flex items-center justify-center text-base flex-shrink-0 shadow-md relative z-10">
-                <span>{item.icon}</span>
-              </div>
+          {mobileMilestones.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.1 }}
+                className="flex items-start space-x-4 relative"
+              >
+                {/* Circular Gold Icon Node */}
+                <div className="w-10 h-10 rounded-full border-2 border-[#D4AF65] bg-[#3B0C15] text-[#F3DCA5] flex items-center justify-center flex-shrink-0 shadow-md relative z-10">
+                  <Icon className="w-4 h-4 text-[#F3DCA5]" />
+                </div>
 
-              {/* Text Card */}
-              <div className="pt-0.5">
-                <h4 className="font-display font-bold text-base text-[#4A101B]">
-                  {item.title}
-                </h4>
-                <p className="font-serif italic text-xs text-stone-600 mt-0.5 leading-relaxed">
-                  {item.text}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+                {/* Text Card */}
+                <div className="pt-0.5">
+                  <h4 className="font-display font-bold text-base text-[#4A101B]">
+                    {item.title}
+                  </h4>
+                  <p className="font-serif italic text-sm text-stone-600 mt-0.5 leading-relaxed">
+                    {item.text}
+                  </p>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
 
         {/* Bottom Floral & Palace Arch Illustration from Mockup 4 */}
@@ -143,7 +149,7 @@ export default function OurStorySection({ story }) {
                         <img
                           src={item.image}
                           alt={item.title}
-                          className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-5">
                           <span className="text-royalGold text-xs font-sans font-semibold uppercase tracking-widest bg-black/50 backdrop-blur-sm px-3 py-1 rounded-full border border-royalGold/30">
@@ -164,7 +170,7 @@ export default function OurStorySection({ story }) {
                   {/* Story Narrative Text Card */}
                   <div className={`w-full md:w-1/2 ${isEven ? 'md:text-right' : 'md:text-left'}`}>
                     <div className="p-6 sm:p-8 rounded-3xl bg-white/90 backdrop-blur-md border border-royalGold/30 shadow-lg relative group hover:border-royalGold transition-all">
-                      <span className="text-[10px] uppercase tracking-[0.3em] text-royalGold-700 font-sans font-bold block mb-1">
+                      <span className="text-[11px] uppercase tracking-[0.28em] text-royalGold-800 font-sans font-bold block mb-1">
                         {item.chapter}
                       </span>
                       <h3 className="font-display text-2xl sm:text-3xl font-bold text-burgundy-900 mb-1">

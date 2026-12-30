@@ -1,29 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { Calendar, MapPin, Play } from 'lucide-react';
+import { Calendar, MapPin, Play, Heart } from 'lucide-react';
+import { useCountdown } from '../hooks/useCountdown';
 
 export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope }) {
-  // Live Countdown to 09 February 2027
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-
-  useEffect(() => {
-    function calculate() {
-      const diff = new Date(data.date.weddingDate).getTime() - new Date().getTime();
-      if (diff <= 0) {
-        setTimeLeft({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-        return;
-      }
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-        minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
-        seconds: Math.floor((diff % (1000 * 60)) / 1000),
-      });
-    }
-    calculate();
-    const timer = setInterval(calculate, 1000);
-    return () => clearInterval(timer);
-  }, [data.date.weddingDate]);
+  const timeLeft = useCountdown(data.date.weddingDate);
 
   return (
     <section id="hero" className="relative min-h-screen flex flex-col justify-between text-white overflow-hidden bg-[#1E050B]">
@@ -74,10 +55,9 @@ export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope })
         <nav className="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-semibold text-[#F3DCA5]/90">
           <a href="#hero" className="hover:text-white transition border-b-2 border-[#D4AF65] pb-0.5 text-white">Home</a>
           <a href="#story" className="hover:text-white transition">Our Story</a>
-          <a href="#events" className="hover:text-white transition">Events</a>
+          <a href="#events" className="hover:text-white transition">Event</a>
           <a href="#gallery" className="hover:text-white transition">Gallery</a>
           <a href="#venue" className="hover:text-white transition">Location</a>
-          <a href="#rsvp" className="hover:text-white transition">RSVP</a>
         </nav>
 
         {/* Right: Save the Date & Envelope Reopen */}
@@ -118,10 +98,10 @@ export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope })
             {data.couple.groom.name} & {data.couple.bride.name}
           </h1>
 
-          {/* Floral Sprig & Intertwined Rings Motif */}
+          {/* Floral Sprig & Heart Motif */}
           <div className="my-3 sm:my-4 flex items-center justify-center sm:justify-start space-x-3 text-[#D4AF65]">
             <div className="w-12 sm:w-16 h-px bg-[#D4AF65]/80"></div>
-            <span className="text-lg sm:text-xl">💍</span>
+            <Heart className="w-4 h-4 fill-[#D4AF65] text-[#D4AF65]" />
             <div className="w-12 sm:w-16 h-px bg-[#D4AF65]/80"></div>
           </div>
 
@@ -133,22 +113,22 @@ export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope })
           {/* Two Info Badges (Date & Venue) */}
           <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2.5 sm:gap-6 mb-6 sm:mb-8 text-xs sm:text-sm font-sans w-full sm:w-auto">
             {/* Date Badge */}
-            <div className="flex items-center space-x-3 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#D4AF65]/60 shadow-xl">
+            <div className="flex items-center space-x-3 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#D4AF65]/60 shadow-xl text-left min-w-[230px] sm:min-w-0">
               <Calendar className="w-4 sm:w-5 h-4 sm:h-5 text-[#D4AF65] flex-shrink-0" />
               <div>
                 <span className="font-bold text-white block leading-tight">09 February 2027</span>
-                <span className="text-[11px] text-[#F3DCA5]/90 font-medium">Tuesday</span>
+                <span className="text-[11px] text-[#F3DCA5]/90 font-medium">Tuesday • 07:00 PM</span>
               </div>
             </div>
 
             <div className="hidden sm:block w-px h-8 bg-[#D4AF65]/50"></div>
 
             {/* Location Badge */}
-            <div className="flex items-center space-x-3 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#D4AF65]/60 shadow-xl">
+            <div className="flex items-center space-x-3 bg-black/60 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-[#D4AF65]/60 shadow-xl text-left min-w-[230px] sm:min-w-0">
               <MapPin className="w-4 sm:w-5 h-4 sm:h-5 text-[#D4AF65] flex-shrink-0" />
               <div>
                 <span className="font-bold text-white block leading-tight">Nagpur, Maharashtra</span>
-                <span className="text-[11px] text-[#F3DCA5]/90 font-medium">India</span>
+                <span className="text-[11px] text-[#F3DCA5]/90 font-medium">Om Shiv Celebration Lawn</span>
               </div>
             </div>
           </div>
@@ -180,12 +160,10 @@ export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope })
           
           {/* Left: Wedding Event Card */}
           <div className="flex justify-center lg:justify-start w-full lg:w-auto">
-            <div className="px-6 sm:px-8 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-[#FFF8EF] border-2 border-[#D4AF65] text-center shadow-md hover:shadow-lg transition group min-w-[200px]">
-              <div className="w-5 h-5 mx-auto mb-1 text-[#caa34d] flex items-center justify-center font-bold text-base group-hover:scale-110 transition-transform">
-                💍
-              </div>
-              <h4 className="font-display font-bold text-sm sm:text-lg text-[#4A101B]">Wedding</h4>
-              <span className="text-[11px] sm:text-xs text-[#caa34d] font-sans font-bold block mt-0.5">09 Feb 2027 • 07:00 PM</span>
+            <div className="px-7 sm:px-9 py-3 sm:py-4 rounded-xl sm:rounded-2xl bg-[#FFF8EF] border-2 border-[#D4AF65] text-center shadow-md hover:shadow-lg transition group min-w-[220px]">
+              <Heart className="w-5 h-5 mx-auto mb-1 text-royalGold-800 fill-royalGold-800/15 group-hover:scale-110 transition-transform" />
+              <h4 className="font-display font-bold text-base sm:text-lg text-burgundy-800">Wedding</h4>
+              <span className="text-xs text-royalGold-800 font-sans font-bold block mt-0.5">09 Feb 2027 • 07:00 PM</span>
             </div>
           </div>
 
@@ -194,24 +172,24 @@ export default function HeroSection({ data, onSaveDateClick, onReopenEnvelope })
 
           {/* Right: THE BIG DAY Countdown Boxes */}
           <div className="flex flex-col items-center lg:items-end w-full lg:w-auto">
-            <div className="flex items-center space-x-2 text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#826425] font-sans font-bold mb-1.5 sm:mb-2">
-              <span>✤</span>
+            <div className="flex items-center space-x-2 text-[11px] sm:text-xs uppercase tracking-[0.25em] text-royalGold-800 font-sans font-bold mb-1.5 sm:mb-2">
+              <span>•</span>
               <span>THE BIG DAY</span>
-              <span>✤</span>
+              <span>•</span>
             </div>
 
             <div className="grid grid-cols-4 gap-2 sm:gap-3 text-center w-full sm:w-auto">
               {[
                 { val: timeLeft.days, label: 'Days' },
                 { val: timeLeft.hours, label: 'Hours' },
-                { val: timeLeft.minutes, label: 'Minutes' },
-                { val: timeLeft.seconds, label: 'Seconds' }
+                { val: timeLeft.minutes, label: 'Mins' },
+                { val: timeLeft.seconds, label: 'Secs' }
               ].map((item, idx) => (
                 <div key={idx} className="p-2 sm:p-2.5 rounded-xl bg-white border border-[#D4AF65]/60 shadow-sm min-w-0 sm:w-20">
-                  <span className="font-display text-lg sm:text-2xl font-bold text-[#4A101B] block leading-none">
+                  <span className="font-display text-lg sm:text-2xl font-bold text-burgundy-800 block leading-none">
                     {String(item.val).padStart(2, '0')}
                   </span>
-                  <span className="text-[8px] sm:text-[10px] uppercase text-stone-600 font-sans font-bold block mt-1">
+                  <span className="text-[11px] uppercase text-stone-600 font-sans font-bold block mt-1">
                     {item.label}
                   </span>
                 </div>
