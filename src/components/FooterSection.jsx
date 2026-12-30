@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, Share2, ArrowUp, Instagram } from 'lucide-react';
+import { Download, ArrowUp, Instagram } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 
 export default function FooterSection({ couple, date, location, social }) {
@@ -7,10 +7,31 @@ export default function FooterSection({ couple, date, location, social }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleWhatsAppShare = () => {
-    const text = encodeURIComponent(
-      `${social.whatsappShareText} ${window.location.href}`
-    );
+  const handleWhatsAppShare = async () => {
+    const shareMessage = `${social.whatsappShareText} ${window.location.href}`;
+
+    // On mobile browsers that support sharing image files, share the single card photo directly to WhatsApp
+    try {
+      if (navigator.share && navigator.canShare) {
+        const res = await fetch('/images/whatsapp-invitation-card.jpg');
+        if (res.ok) {
+          const blob = await res.blob();
+          const file = new File([blob], 'Prajwal-Pratiksha-Wedding-Card.jpg', { type: 'image/jpeg' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              files: [file],
+              title: `${couple.groom.name} & ${couple.bride.name} Wedding Invitation`,
+              text: shareMessage
+            });
+            return;
+          }
+        }
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+
+    const text = encodeURIComponent(shareMessage);
     window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
   };
 
@@ -55,6 +76,16 @@ export default function FooterSection({ couple, date, location, social }) {
             <FaWhatsapp className="w-4 h-4" />
             <span>Share Invitation via WhatsApp</span>
           </button>
+
+          {/* Download Single Photo Card */}
+          <a
+            href="/images/whatsapp-invitation-card.jpg"
+            download="Prajwal-Pratiksha-Wedding-Card.jpg"
+            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#D4AF65] to-[#F3DCA5] hover:brightness-110 text-[#32151B] text-xs font-sans uppercase tracking-wider font-bold transition flex items-center space-x-2 shadow-lg"
+          >
+            <Download className="w-4 h-4" />
+            <span>Download Card Photo</span>
+          </a>
 
           {/* Instagram */}
           <a
